@@ -75,7 +75,7 @@ export function AuthForm({
               name="fullName"
               type="text"
               autoComplete="name"
-              placeholder="Ram Parolkar"
+              placeholder="Your name"
               required
               minLength={2}
               disabled={!configured || pending}
