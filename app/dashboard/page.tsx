@@ -128,13 +128,13 @@ export default async function DashboardPage() {
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-300 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-600 uppercase">
               Dashboard
             </p>
-            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-50">
+            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900">
               Hi {firstName}
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-600">
               {attempts.length
                 ? "Your weak topics update every time you submit an attempt."
                 : "Upload notes, generate a quiz, and your weak-topic report builds itself."}
@@ -142,7 +142,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/library"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500"
           >
             <Upload className="size-4" />
             Upload notes
@@ -150,7 +150,7 @@ export default async function DashboardPage() {
         </div>
 
         {dataError && (
-          <div className="mt-5 rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs leading-relaxed text-rose-200">
+          <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-800">
             Some dashboard data could not be loaded. If this keeps happening, confirm that{" "}
             <code className="font-mono">supabase/schema.sql</code> was run in your Supabase
             project.
@@ -160,14 +160,14 @@ export default async function DashboardPage() {
         {documentCount === 0 && (
           <div className="glass mt-5 flex flex-col items-start gap-4 rounded-2xl border-indigo-500/20 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600">
                 <BookOpen className="size-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-slate-100">
+                <p className="text-sm font-semibold text-slate-900">
                   Start with one real PDF
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   Any text-based chapter from your syllabus. 4 MB max — the text is
                   extracted, and only you can read it.
                 </p>
@@ -175,7 +175,7 @@ export default async function DashboardPage() {
             </div>
             <Link
               href="/library"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/20"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100"
             >
               Open library
               <ArrowRight className="size-4" />
@@ -190,9 +190,9 @@ export default async function DashboardPage() {
                 <span className="font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase">
                   {stat.label}
                 </span>
-                <stat.icon className="size-4 text-indigo-300/80" />
+                <stat.icon className="size-4 text-indigo-500" />
               </div>
-              <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-50">
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
                 {stat.value}
               </p>
               <p className="mt-1 text-[11px] text-slate-500">{stat.hint}</p>
@@ -204,26 +204,26 @@ export default async function DashboardPage() {
           {/* Weak topics */}
           <section className="glass rounded-2xl p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                <Target className="size-4 text-amber-300" />
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <Target className="size-4 text-amber-600" />
                 Weak topics
               </h2>
-              <span className="font-mono text-[10px] tracking-wider text-slate-600 uppercase">
+              <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
                 weakest first
               </span>
             </div>
 
             {weakTopics.length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-slate-800 px-4 py-10 text-center">
-                <BarChart3 className="mx-auto size-6 text-slate-600" />
-                <p className="mt-3 text-sm text-slate-400">
+              <div className="mt-6 rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center">
+                <BarChart3 className="mx-auto size-6 text-slate-400" />
+                <p className="mt-3 text-sm text-slate-600">
                   {attempts.length
                     ? "Nicely done — no topic is below 100% yet in recent attempts."
                     : "Take a quiz and accuracy per topic will appear here."}
                 </p>
                 <Link
                   href="/library"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-300 transition hover:text-indigo-200"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 transition hover:text-indigo-700"
                 >
                   Go to library <ArrowRight className="size-3.5" />
                 </Link>
@@ -233,21 +233,21 @@ export default async function DashboardPage() {
                 {weakTopics.map((topic) => {
                   const tone =
                     topic.accuracy < 50
-                      ? "bg-rose-400"
+                      ? "bg-rose-500"
                       : topic.accuracy < 70
-                        ? "bg-amber-400"
-                        : "bg-indigo-400";
+                        ? "bg-amber-500"
+                        : "bg-indigo-500";
                   return (
                     <li key={topic.topic}>
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="truncate font-medium text-slate-200">
+                        <span className="truncate font-medium text-slate-700">
                           {topic.topic}
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                        <span className="shrink-0 font-mono text-[11px] text-slate-600">
                           {topic.correct}/{topic.total} · {topic.accuracy}%
                         </span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/80">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                         <div
                           className={`h-full rounded-full ${tone}`}
                           style={{ width: `${Math.max(4, topic.accuracy)}%` }}
@@ -263,21 +263,21 @@ export default async function DashboardPage() {
           {/* Recent attempts */}
           <section className="glass rounded-2xl p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-100">Recent attempts</h2>
-              <span className="font-mono text-[10px] tracking-wider text-slate-600 uppercase">
+              <h2 className="text-sm font-semibold text-slate-900">Recent attempts</h2>
+              <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
                 last {recentAttempts.length || 0}
               </span>
             </div>
 
             {recentAttempts.length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-slate-800 px-4 py-10 text-center">
-                <Sparkles className="mx-auto size-6 text-slate-600" />
-                <p className="mt-3 text-sm text-slate-400">
+              <div className="mt-6 rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center">
+                <Sparkles className="mx-auto size-6 text-slate-400" />
+                <p className="mt-3 text-sm text-slate-600">
                   No attempts yet. Generate a quiz and submit one to start your history.
                 </p>
               </div>
             ) : (
-              <ul className="mt-4 divide-y divide-slate-800/70">
+              <ul className="mt-4 divide-y divide-slate-100">
                 {recentAttempts.map((attempt) => {
                   const pct = percentage(attempt.score, attempt.total);
                   const { tone } = scoreLabel(pct);
@@ -288,7 +288,7 @@ export default async function DashboardPage() {
                         className="flex items-center justify-between gap-3 py-3 transition hover:opacity-90"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium text-slate-200">
+                          <p className="truncate text-[13px] font-medium text-slate-700">
                             {quizTitle(attempt)}
                           </p>
                           <p className="mt-0.5 font-mono text-[10px] text-slate-500">

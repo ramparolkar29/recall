@@ -18,11 +18,11 @@ export default function GlobalError({
   return (
     <div className="flex min-h-dvh items-center justify-center px-4">
       <div className="glass w-full max-w-md rounded-2xl p-6 text-center sm:p-8">
-        <span className="mx-auto grid size-11 place-items-center rounded-xl border border-rose-500/25 bg-rose-500/10 text-rose-300">
+        <span className="mx-auto grid size-11 place-items-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600">
           <AlertTriangle className="size-5" />
         </span>
-        <h1 className="mt-4 text-lg font-semibold text-slate-100">Something broke</h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <h1 className="mt-4 text-lg font-semibold text-slate-900">Something broke</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           This screen hit an unexpected error. Your saved data is safe — try again, or head
           back home.
         </p>
@@ -30,14 +30,14 @@ export default function GlobalError({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
           >
             <RotateCcw className="size-4" />
             Try again
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800/60 hover:text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <Home className="size-4" />
             Home

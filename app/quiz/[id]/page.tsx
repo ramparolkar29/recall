@@ -85,7 +85,7 @@ export default async function QuizPage({
         <div className="mb-5 flex flex-col gap-3">
           <Link
             href="/library"
-            className="inline-flex w-fit items-center gap-1.5 text-xs text-slate-500 transition hover:text-slate-300"
+            className="inline-flex w-fit items-center gap-1.5 text-xs text-slate-500 transition hover:text-slate-900"
           >
             <ArrowLeft className="size-3.5" />
             Back to library
@@ -93,10 +93,10 @@ export default async function QuizPage({
 
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-300 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-600 uppercase">
                 Practice quiz
               </p>
-              <h1 className="mt-1 truncate text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
+              <h1 className="mt-1 truncate text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
                 {quiz.title}
               </h1>
             </div>

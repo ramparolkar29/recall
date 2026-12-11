@@ -82,7 +82,7 @@ export default async function LandingPage() {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-clip">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(79,70,229,0.22),transparent_70%)]" />
+        <div className="hero-wash absolute inset-x-0 top-0 h-[560px]" />
         <div className="grid-veil absolute inset-x-0 top-0 h-[640px]" />
       </div>
 
@@ -92,18 +92,18 @@ export default async function LandingPage() {
         {/* Hero */}
         <section className="mx-auto grid max-w-6xl gap-14 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-24">
           <div className="animate-fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] tracking-wider text-indigo-200 uppercase">
+            <p className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[11px] tracking-wider text-indigo-700 uppercase">
               <Sparkles className="size-3.5" />
               Active recall, automated
             </p>
 
-            <h1 className="mt-5 text-4xl leading-[1.06] font-semibold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl leading-[1.06] font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
               Your notes.
               <br />
               <span className="text-gradient">Quizzed.</span> Remembered.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Upload a PDF of your notes and get a ten-question quiz with explanations.
               Every attempt tracks accuracy per topic, so you spend revision time on what
               you actually keep getting wrong.
@@ -112,14 +112,14 @@ export default async function LandingPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={email ? "/library" : "/signup"}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-500/25 transition hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-600/20 transition hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none"
               >
                 {email ? "Upload a PDF" : "Start free"}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/#how"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800/60 hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
               >
                 See how it works
               </Link>
@@ -132,18 +132,18 @@ export default async function LandingPage() {
 
           {/* Product preview */}
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-indigo-500/10 blur-3xl" />
+            <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-indigo-200/40 blur-3xl" />
 
-            <div className="glass absolute -top-6 -left-2 hidden w-40 rotate-[-6deg] rounded-2xl p-4 opacity-70 sm:block">
-              <div className="flex items-center gap-2 text-[10px] font-medium text-slate-400">
-                <FileText className="size-3.5 text-indigo-300" />
+            <div className="glass absolute -top-8 -left-10 hidden w-40 rotate-[-6deg] rounded-2xl p-4 opacity-80 sm:block">
+              <div className="flex items-center gap-2 text-[10px] font-medium text-slate-600">
+                <FileText className="size-3.5 text-indigo-600" />
                 dbms-unit3.pdf
               </div>
               <div className="mt-3 space-y-1.5">
-                <div className="h-1.5 w-full rounded bg-slate-700/80" />
-                <div className="h-1.5 w-4/5 rounded bg-slate-700/60" />
-                <div className="h-1.5 w-11/12 rounded bg-slate-700/50" />
-                <div className="h-1.5 w-2/3 rounded bg-slate-700/40" />
+                <div className="h-1.5 w-full rounded bg-slate-200" />
+                <div className="h-1.5 w-4/5 rounded bg-slate-200/80" />
+                <div className="h-1.5 w-11/12 rounded bg-slate-200/60" />
+                <div className="h-1.5 w-2/3 rounded bg-slate-200/40" />
               </div>
             </div>
 
@@ -153,11 +153,11 @@ export default async function LandingPage() {
                 <span>03 / 10</span>
               </div>
 
-              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-200">
                 <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-indigo-500 to-violet-400" />
               </div>
 
-              <p className="mt-5 text-[15px] leading-snug font-medium text-slate-100">
+              <p className="mt-5 text-[15px] leading-snug font-medium text-slate-900">
                 Which normal form removes partial dependency on a composite primary key?
               </p>
 
@@ -172,15 +172,15 @@ export default async function LandingPage() {
                     key={option.label}
                     className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition ${
                       option.selected
-                        ? "border-indigo-500/50 bg-indigo-500/10 text-slate-100"
-                        : "border-slate-800 bg-slate-950/40 text-slate-400"
+                        ? "border-indigo-400 bg-indigo-50 text-slate-900"
+                        : "border-slate-200 bg-[#f6f9fc] text-slate-600"
                     }`}
                   >
                     <span
                       className={`grid size-6 place-items-center rounded-lg font-mono text-[11px] ${
                         option.selected
-                          ? "bg-indigo-500 text-white"
-                          : "bg-slate-800/80 text-slate-400"
+                          ? "bg-indigo-600 text-white"
+                          : "bg-slate-200 text-slate-600"
                       }`}
                     >
                       {option.label}
@@ -190,7 +190,7 @@ export default async function LandingPage() {
                 ))}
               </div>
 
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-300">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-600">
                 <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" />
                 2NF removes partial dependencies on a composite key — straight from Unit 3.
               </div>
@@ -199,12 +199,12 @@ export default async function LandingPage() {
         </section>
 
         {/* How it works */}
-        <section id="how" className="border-t border-slate-800/60 bg-slate-950/40">
+        <section id="how" className="border-t border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-indigo-300 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-indigo-600 uppercase">
               How it works
             </p>
-            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
+            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Three steps between a PDF and a study session that sticks.
             </h2>
 
@@ -212,18 +212,18 @@ export default async function LandingPage() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="glass group rounded-2xl p-6 transition hover:border-indigo-500/30 hover:bg-slate-900/70"
+                  className="glass group rounded-2xl p-6 transition hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-600/10"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid size-10 place-items-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+                    <span className="grid size-10 place-items-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600">
                       <step.icon className="size-5" />
                     </span>
-                    <span className="font-mono text-[11px] text-slate-600">
+                    <span className="font-mono text-[11px] text-slate-400">
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-slate-100">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.body}</p>
+                  <h3 className="mt-4 text-base font-semibold text-slate-900">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.body}</p>
                 </div>
               ))}
             </div>
@@ -231,12 +231,12 @@ export default async function LandingPage() {
         </section>
 
         {/* Features */}
-        <section id="features" className="border-t border-slate-800/60">
+        <section id="features" className="border-t border-slate-200">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-indigo-300 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-indigo-600 uppercase">
               Built like a product
             </p>
-            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
+            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               No demo mode, no dummy arrays — every number is earned.
             </h2>
 
@@ -244,11 +244,11 @@ export default async function LandingPage() {
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-5 transition hover:border-slate-700 hover:bg-slate-900/60"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md"
                 >
-                  <feature.icon className="size-5 text-indigo-300" />
-                  <h3 className="mt-3 text-sm font-semibold text-slate-100">{feature.title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-400">
+                  <feature.icon className="size-5 text-indigo-600" />
+                  <h3 className="mt-3 text-sm font-semibold text-slate-900">{feature.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
                     {feature.body}
                   </p>
                 </div>
@@ -258,18 +258,18 @@ export default async function LandingPage() {
         </section>
 
         {/* Privacy */}
-        <section id="privacy" className="border-t border-slate-800/60 bg-slate-950/40">
+        <section id="privacy" className="border-t border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
             <div className="glass flex flex-col items-start gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div className="flex items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600">
                   <ShieldCheck className="size-5" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-100">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Your notes are visible only to you
                   </h3>
-                  <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-slate-400">
+                  <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-slate-600">
                     Documents, quizzes, attempts and answers are all protected by Postgres
                     Row Level Security keyed to your account. Protected routes redirect to
                     login, and API keys never reach the browser.
@@ -278,7 +278,7 @@ export default async function LandingPage() {
               </div>
               <Link
                 href={email ? "/dashboard" : "/signup"}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
               >
                 {email ? "Open dashboard" : "Create your account"}
                 <ArrowRight className="size-4" />
@@ -288,18 +288,18 @@ export default async function LandingPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="border-t border-slate-800/60">
+        <section className="border-t border-slate-200">
           <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
-            <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               Your next exam starts with <span className="text-gradient">one upload.</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
               Grab the PDF you were going to reread anyway. Let Recall turn it into
               questions you can actually practice.
             </p>
             <Link
               href={email ? "/library" : "/signup"}
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-500/25 transition hover:bg-indigo-400"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-600/20 transition hover:bg-indigo-500"
             >
               {email ? "Upload your notes" : "Get started — it’s free"}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -308,7 +308,7 @@ export default async function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-800/60">
+      <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:px-6">
           <p>Recall — active recall for students.</p>
           <p className="font-mono">Next.js 16 · Supabase · Gemini</p>

@@ -70,12 +70,12 @@ export function UploadNotes() {
     <section className="glass rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">Upload notes</h2>
+          <h2 className="text-sm font-semibold text-slate-900">Upload notes</h2>
           <p className="mt-0.5 text-xs text-slate-500">
             Use a real chapter from your syllabus — text-based PDF, max 4 MB.
           </p>
         </div>
-        <span className="font-mono text-[10px] tracking-wider text-slate-600 uppercase">
+        <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
           PDF → extracted text → quiz
         </span>
       </div>
@@ -99,14 +99,14 @@ export function UploadNotes() {
         }}
         className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-9 text-center transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none ${
           dragging
-            ? "border-indigo-400/70 bg-indigo-500/10"
-            : "border-slate-700 bg-slate-950/40 hover:border-slate-600 hover:bg-slate-900/50"
+            ? "border-indigo-400 bg-indigo-50"
+            : "border-slate-300 bg-[#f6f9fc] hover:border-slate-400 hover:bg-slate-50"
         }`}
       >
-        <span className="grid size-11 place-items-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+        <span className="grid size-11 place-items-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600">
           <FileUp className="size-5" />
         </span>
-        <p className="mt-3 text-sm font-medium text-slate-200">
+        <p className="mt-3 text-sm font-medium text-slate-700">
           Drop a PDF here, or click to browse
         </p>
         <p className="mt-1 text-xs text-slate-500">
@@ -122,11 +122,11 @@ export function UploadNotes() {
       </div>
 
       {file && (
-        <div className="mt-3 flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-2.5">
-            <FileText className="size-4 shrink-0 text-indigo-300" />
+            <FileText className="size-4 shrink-0 text-indigo-600" />
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-slate-200">{file.name}</p>
+              <p className="truncate text-xs font-medium text-slate-700">{file.name}</p>
               <p className="text-[11px] text-slate-500">{formatSize(file.size)}</p>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function UploadNotes() {
                 if (inputRef.current) inputRef.current.value = "";
               }}
               disabled={uploading}
-              className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-800/70 hover:text-slate-300 disabled:opacity-50"
+              className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
               aria-label="Remove selected file"
             >
               <X className="size-4" />
@@ -147,7 +147,7 @@ export function UploadNotes() {
               type="button"
               onClick={upload}
               disabled={uploading}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             >
               {uploading ? (
                 <>

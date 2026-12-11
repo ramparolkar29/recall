@@ -54,8 +54,8 @@ export function formatDate(value: string | Date): string {
 }
 
 export function scoreLabel(pct: number): { label: string; tone: string } {
-  if (pct >= 85) return { label: "Excellent", tone: "text-emerald-400" };
-  if (pct >= 70) return { label: "Strong", tone: "text-indigo-300" };
-  if (pct >= 50) return { label: "Getting there", tone: "text-amber-400" };
-  return { label: "Needs review", tone: "text-rose-400" };
+  if (pct >= 85) return { label: "Excellent", tone: "text-emerald-600" };
+  if (pct >= 70) return { label: "Strong", tone: "text-indigo-600" };
+  if (pct >= 50) return { label: "Getting there", tone: "text-amber-600" };
+  return { label: "Needs review", tone: "text-rose-600" };
 }

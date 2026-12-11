@@ -52,11 +52,11 @@ export default async function LibraryPage() {
 
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-2">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-300 uppercase">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-indigo-600 uppercase">
             Library
           </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">Your notes</h1>
-          <p className="max-w-2xl text-sm text-slate-400">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Your notes</h1>
+          <p className="max-w-2xl text-sm text-slate-600">
             Text from each PDF is stored privately against your account. Generate a quiz
             whenever you want to practice a chapter.
           </p>
@@ -67,18 +67,18 @@ export default async function LibraryPage() {
         </div>
 
         {docsResult.error && (
-          <div className="mt-4 rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs leading-relaxed text-rose-200">
+          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-800">
             Could not load your documents. Confirm that{" "}
             <code className="font-mono">supabase/schema.sql</code> has been run.
           </div>
         )}
 
         {documents.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-slate-800 px-6 py-16 text-center">
-            <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-slate-800 bg-slate-900/60 text-slate-500">
+          <div className="mt-6 rounded-2xl border border-dashed border-slate-300 px-6 py-16 text-center">
+            <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-500">
               <BookOpen className="size-6" />
             </span>
-            <h2 className="mt-4 text-sm font-semibold text-slate-200">No documents yet</h2>
+            <h2 className="mt-4 text-sm font-semibold text-slate-700">No documents yet</h2>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
               Upload a chapter from your syllabus above. Once the text is extracted, a
               “Generate quiz” button appears on its card.
@@ -91,37 +91,37 @@ export default async function LibraryPage() {
               return (
                 <article
                   key={doc.id}
-                  className="glass flex flex-col justify-between rounded-2xl p-5 transition hover:border-slate-700"
+                  className="glass flex flex-col justify-between rounded-2xl p-5 transition hover:border-slate-300"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600">
                         <FileText className="size-4" />
                       </span>
-                      <span className="font-mono text-[10px] text-slate-600">
+                      <span className="font-mono text-[10px] text-slate-400">
                         {formatDate(doc.created_at)}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 line-clamp-2 text-sm font-semibold text-slate-100">
+                    <h2 className="mt-3 line-clamp-2 text-sm font-semibold text-slate-900">
                       {doc.title}
                     </h2>
                     <p className="mt-1 truncate font-mono text-[10px] text-slate-500">
                       {doc.file_name}
                     </p>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] text-slate-400">
-                      <span className="rounded-full border border-slate-800 bg-slate-950/50 px-2 py-0.5">
+                    <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] text-slate-600">
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5">
                         {doc.page_count} page{doc.page_count === 1 ? "" : "s"}
                       </span>
-                      <span className="rounded-full border border-slate-800 bg-slate-950/50 px-2 py-0.5">
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5">
                         {Intl.NumberFormat("en-IN").format(doc.char_count)} chars
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${
                           quizzesForDoc
-                            ? "border-indigo-500/25 bg-indigo-500/10 text-indigo-200"
-                            : "border-slate-800 bg-slate-950/50 text-slate-400"
+                            ? "border-indigo-200 bg-indigo-50 text-indigo-700"
+                            : "border-slate-200 bg-slate-50 text-slate-600"
                         }`}
                       >
                         <Sparkles className="size-2.5" />
@@ -139,9 +139,9 @@ export default async function LibraryPage() {
           </div>
         )}
 
-        <p className="mt-8 text-center text-[11px] text-slate-600">
+        <p className="mt-8 text-center text-[11px] text-slate-400">
           Need more practice?{" "}
-          <Link href="/dashboard" className="text-indigo-300 transition hover:text-indigo-200">
+          <Link href="/dashboard" className="text-indigo-600 transition hover:text-indigo-700">
             See weak topics on the dashboard
           </Link>
         </p>

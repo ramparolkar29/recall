@@ -1,7 +1,7 @@
 export default function QuizLoading() {
   return (
     <div className="min-h-dvh">
-      <div className="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-xl">
+      <div className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="skeleton size-9 rounded-xl" />
@@ -16,7 +16,7 @@ export default function QuizLoading() {
         <div className="skeleton mt-3 h-7 w-2/3" />
 
         <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_260px]">
-          <div className="rounded-2xl border border-slate-800/70 bg-slate-900/40 p-7">
+          <div className="rounded-2xl border border-slate-200 bg-white p-7">
             <div className="flex justify-between">
               <div className="skeleton h-6 w-24 rounded-full" />
               <div className="skeleton h-3 w-12" />
@@ -30,7 +30,7 @@ export default function QuizLoading() {
               ))}
             </div>
           </div>
-          <div className="h-fit rounded-2xl border border-slate-800/70 bg-slate-900/40 p-4">
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-4">
             <div className="skeleton h-3 w-20" />
             <div className="mt-4 grid grid-cols-5 gap-1.5">
               {Array.from({ length: 10 }).map((_, i) => (

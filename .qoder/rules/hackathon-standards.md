@@ -8,7 +8,7 @@ alwaysApply: true
 ## 1. UI/UX & Responsiveness
 - Next.js App Router + Tailwind CSS + Lucide icons only. No extra UI kits.
 - Mobile-first: every screen must look clean at 390px and at 1440px.
-- Dark theme only: `bg-slate-950` base, glassmorphism cards (`bg-slate-900/60`, `border-slate-800`, backdrop blur), `indigo-500` primary accents.
+- Light Stripe-style theme: white page base (`#f6f9fc` for alternating sections), white cards with `border-slate-200` + soft layered shadows (`.glass`), `slate-900` headings / `slate-600` body, `indigo-600` primary buttons. Auth pages use a split layout: white form side + colorful orange→pink→purple mesh gradient panel (`.stripe-gradient`, hidden on mobile). No dark mode.
 - Never ship plain HTML controls: every button/link has hover + focus-visible states.
 - Every async flow shows a loading skeleton or spinner, and every outcome shows a toast (sonner) or an inline alert.
 - No emoji in product UI. Use icons.

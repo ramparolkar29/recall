@@ -31,7 +31,7 @@ function ScoreRing({ pct, tone }: { pct: number; tone: string }) {
   return (
     <div className="relative grid size-32 shrink-0 place-items-center">
       <svg viewBox="0 0 120 120" className="size-32 -rotate-90">
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#1e293b" strokeWidth="9" />
+        <circle cx="60" cy="60" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="9" />
         <circle
           cx="60"
           cy="60"
@@ -45,7 +45,7 @@ function ScoreRing({ pct, tone }: { pct: number; tone: string }) {
         />
       </svg>
       <div className="absolute text-center">
-        <p className="text-3xl font-semibold text-slate-50">{pct}%</p>
+        <p className="text-3xl font-semibold text-slate-900">{pct}%</p>
         <p className="font-mono text-[10px] tracking-widest text-slate-500 uppercase">score</p>
       </div>
     </div>
@@ -129,7 +129,7 @@ export function QuizPlayer({
               <h1 className={cn("mt-1 text-2xl font-semibold tracking-tight", tone)}>
                 {label}: {result.score} / {result.total}
               </h1>
-              <p className="mt-1.5 truncate text-sm text-slate-400">{quiz.title}</p>
+              <p className="mt-1.5 truncate text-sm text-slate-600">{quiz.title}</p>
 
               {result.weakTopics.length > 0 ? (
                 <div className="mt-4">
@@ -140,11 +140,11 @@ export function QuizPlayer({
                     {result.weakTopics.map((topic) => (
                       <span
                         key={topic.topic}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-200"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] text-amber-800"
                       >
                         <Target className="size-3" />
                         {topic.topic}
-                        <span className="font-mono text-[10px] text-amber-300/80">
+                        <span className="font-mono text-[10px] text-amber-600">
                           {topic.accuracy}%
                         </span>
                       </span>
@@ -152,7 +152,7 @@ export function QuizPlayer({
                   </div>
                 </div>
               ) : (
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-200">
+                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] text-emerald-800">
                   <Sparkles className="size-3" />
                   No weak topics in this attempt.
                 </p>
@@ -160,24 +160,24 @@ export function QuizPlayer({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-800/80 pt-5 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-200 pt-5 sm:flex-row">
             <button
               type="button"
               onClick={retake}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800/60 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             >
               <RotateCcw className="size-4" />
               Retake
             </button>
             <Link
               href="/library"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800/60 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             >
               Library
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
             >
               <LayoutDashboard className="size-4" />
               Dashboard
@@ -186,7 +186,7 @@ export function QuizPlayer({
         </section>
 
         <section className="space-y-3">
-          <h2 className="px-1 text-sm font-semibold text-slate-200">
+          <h2 className="px-1 text-sm font-semibold text-slate-700">
             Review answers
             <span className="ml-2 font-mono text-[11px] font-normal text-slate-500">
               explanations from your notes
@@ -209,28 +209,28 @@ export function QuizPlayer({
                       className={cn(
                         "grid size-6 place-items-center rounded-lg font-mono text-[11px]",
                         wasCorrect
-                          ? "bg-emerald-500/15 text-emerald-300"
-                          : "bg-rose-500/15 text-rose-300",
+                          ? "bg-emerald-100 text-emerald-600"
+                          : "bg-rose-100 text-rose-600",
                       )}
                     >
                       {index + 1}
                     </span>
-                    <span className="rounded-full border border-slate-800 bg-slate-900/60 px-2 py-0.5 text-[10px] text-slate-400">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] text-slate-600">
                       {item.topic}
                     </span>
                   </div>
                   {wasCorrect ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
                       <CheckCircle2 className="size-3.5" /> Correct
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-600">
                       <XCircle className="size-3.5" /> Wrong
                     </span>
                   )}
                 </div>
 
-                <p className="mt-3 text-sm font-medium text-slate-100">{source.question}</p>
+                <p className="mt-3 text-sm font-medium text-slate-900">{source.question}</p>
 
                 <div className="mt-3 space-y-1.5">
                   {source.options.map((option, optionIndex) => {
@@ -242,27 +242,27 @@ export function QuizPlayer({
                         className={cn(
                           "flex items-center gap-2.5 rounded-lg border px-3 py-1.5 text-[13px]",
                           isCorrect
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-100"
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-900"
                             : isSelected
-                              ? "border-rose-500/30 bg-rose-500/10 text-rose-100"
-                              : "border-slate-800/70 bg-slate-950/40 text-slate-400",
+                              ? "border-rose-300 bg-rose-50 text-rose-900"
+                              : "border-slate-200 bg-[#f6f9fc] text-slate-600",
                         )}
                       >
                         <span className="font-mono text-[10px] text-slate-500">
                           {LETTERS[optionIndex]}
                         </span>
                         <span className="flex-1">{option}</span>
-                        {isCorrect && <CheckCircle2 className="size-3.5 text-emerald-400" />}
+                        {isCorrect && <CheckCircle2 className="size-3.5 text-emerald-600" />}
                         {isSelected && !isCorrect && (
-                          <XCircle className="size-3.5 text-rose-400" />
+                          <XCircle className="size-3.5 text-rose-600" />
                         )}
                       </div>
                     );
                   })}
                 </div>
 
-                <p className="mt-3 rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2.5 text-xs leading-relaxed text-slate-400">
-                  <span className="font-medium text-slate-300">Why: </span>
+                <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
+                  <span className="font-medium text-slate-600">Why: </span>
                   {item.explanation}
                 </p>
               </article>
@@ -277,7 +277,7 @@ export function QuizPlayer({
     <div className="grid gap-5 lg:grid-cols-[1fr_260px]">
       <section className="glass rounded-2xl p-5 sm:p-7">
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-[11px] text-indigo-200">
+          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] text-indigo-700">
             {question.topic}
           </span>
           <span className="font-mono text-[11px] text-slate-500">
@@ -285,14 +285,14 @@ export function QuizPlayer({
           </span>
         </div>
 
-        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-800">
+        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-200">
           <div
             className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-400 transition-all duration-300"
             style={{ width: `${((current + 1) / questions.length) * 100}%` }}
           />
         </div>
 
-        <p className="mt-6 text-base leading-relaxed font-medium text-slate-100 sm:text-lg">
+        <p className="mt-6 text-base leading-relaxed font-medium text-slate-900 sm:text-lg">
           {question.question}
         </p>
 
@@ -310,16 +310,16 @@ export function QuizPlayer({
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none",
                   selected
-                    ? "border-indigo-500/60 bg-indigo-500/10 text-slate-50"
-                    : "border-slate-800 bg-slate-950/40 text-slate-300 hover:border-slate-700 hover:bg-slate-900/60",
+                    ? "border-indigo-500 bg-indigo-50 text-slate-900"
+                    : "border-slate-200 bg-[#f6f9fc] text-slate-600 hover:border-slate-300 hover:bg-slate-50",
                 )}
               >
                 <span
                   className={cn(
                     "grid size-7 shrink-0 place-items-center rounded-lg font-mono text-[11px]",
                     selected
-                      ? "bg-indigo-500 text-white"
-                      : "bg-slate-800/80 text-slate-400",
+                      ? "bg-indigo-600 text-white"
+                      : "bg-slate-200 text-slate-600",
                   )}
                 >
                   {LETTERS[index]}
@@ -330,12 +330,12 @@ export function QuizPlayer({
           })}
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4">
+        <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
           <button
             type="button"
             onClick={() => setCurrent((c) => Math.max(0, c - 1))}
             disabled={current === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="size-3.5" />
             Previous
@@ -344,7 +344,7 @@ export function QuizPlayer({
             type="button"
             onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}
             disabled={current === questions.length - 1}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
             <ArrowRight className="size-3.5" />
@@ -354,7 +354,7 @@ export function QuizPlayer({
 
       <aside className="glass h-fit rounded-2xl p-4 lg:sticky lg:top-20">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+          <p className="text-[11px] font-medium tracking-wide text-slate-600 uppercase">
             Questions
           </p>
           <span className="font-mono text-[11px] text-slate-500">
@@ -375,10 +375,10 @@ export function QuizPlayer({
                 className={cn(
                   "grid size-8 place-items-center rounded-lg font-mono text-[11px] transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none",
                   active
-                    ? "bg-indigo-500 text-white"
+                    ? "bg-indigo-600 text-white"
                     : answered
-                      ? "border border-indigo-500/25 bg-indigo-500/10 text-indigo-200"
-                      : "border border-slate-800 bg-slate-950/50 text-slate-500 hover:border-slate-700",
+                      ? "border border-indigo-200 bg-indigo-50 text-indigo-700"
+                      : "border border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300",
                 )}
               >
                 {index + 1}
@@ -391,7 +391,7 @@ export function QuizPlayer({
           type="button"
           onClick={submit}
           disabled={!allAnswered || submitting}
-          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-500 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45"
+          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45"
         >
           {submitting ? (
             <>

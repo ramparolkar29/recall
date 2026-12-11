@@ -5,9 +5,11 @@ import { cn } from "@/lib/utils";
 export function Logo({
   href = "/",
   className,
+  onGradient = false,
 }: {
   href?: string;
   className?: string;
+  onGradient?: boolean;
 }) {
   return (
     <Link
@@ -17,10 +19,22 @@ export function Logo({
         className,
       )}
     >
-      <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105">
+      <span
+        className={cn(
+          "grid size-9 place-items-center rounded-xl text-white transition-transform duration-300 group-hover:scale-105",
+          onGradient
+            ? "border border-white/30 bg-white/20"
+            : "bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-600/20",
+        )}
+      >
         <BrainCircuit className="size-5" strokeWidth={2.2} />
       </span>
-      <span className="text-[17px] font-semibold tracking-tight text-slate-100">
+      <span
+        className={cn(
+          "text-[17px] font-semibold tracking-tight",
+          onGradient ? "text-white" : "text-slate-900",
+        )}
+      >
         Recall
       </span>
     </Link>
